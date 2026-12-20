@@ -7,9 +7,9 @@ import x from "@/components/landing-1/l1.module.css"
 import s from "@/components/landing-v2/v2.module.css"
 
 export const metadata: Metadata = {
-  title: "Skillie — Learn the right skills. Prove you're ready.",
+  title: "Skill Otter — Learn the right skills. Prove you're ready.",
   description:
-    "Skillie is a career-prep platform: pick the job you want, see the skills you're missing, follow a roadmap with the right resources, prove your skills and turn them into a resume, portfolio and interview prep.",
+    "Skill Otter is a career-prep platform: pick the job you want, see the skills you're missing, follow a roadmap with the right resources, prove your skills and turn them into a resume, portfolio and interview prep.",
 }
 
 /**

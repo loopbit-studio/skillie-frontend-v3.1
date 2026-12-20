@@ -14,7 +14,6 @@ import {
   File01Icon,
   FireIcon,
   Link01Icon,
-  Menu01Icon,
   Mic01Icon,
   Route01Icon,
   Shield01Icon,
@@ -28,6 +27,7 @@ import { cn } from "@/lib/utils"
 import { Logo } from "@/components/logo"
 
 import { PREMIUM_PRICE } from "./data"
+import { NavMenu } from "./nav-menu"
 import { Planner } from "./planner"
 import { Receipts } from "./receipts"
 import { RolePicker } from "./role-picker"
@@ -64,18 +64,27 @@ const links: NavLink[] = [
   { label: "Pricing", href: "#pricing" },
 ]
 
-export function Nav({ items = links, home = "/landing" }: { items?: NavLink[]; home?: string }) {
+/** `current` is the href of the page being shown (or of its parent), to mark it in the menu. */
+export function Nav({
+  items = links,
+  home = "/landing",
+  current,
+}: {
+  items?: NavLink[]
+  home?: string
+  current?: string
+}) {
   return (
     <header className={s.nav}>
       <div className={s.navInner}>
-        <Link href={home} className={s.navLogo} aria-label="Skillie home">
-          <Logo className="h-9" />
+        <Link href={home} className={s.navLogo} aria-label="Skill Otter home">
+          <Logo />
         </Link>
         <nav className={s.navLinks} aria-label="Main">
           {items.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className={s.navActions}>
@@ -85,19 +94,14 @@ export function Nav({ items = links, home = "/landing" }: { items?: NavLink[]; h
           <Link href="/signup" className={s.btnSmall}>
             Start free
           </Link>
-          <details className={s.navMenu}>
-            <summary aria-label="Menu">
-              <Icon icon={Menu01Icon} size={22} />
-            </summary>
-            <div className={s.navSheet}>
-              {items.map((link) => (
-                <a key={link.href} href={link.href}>
-                  {link.label}
-                </a>
-              ))}
-              <Link href="/login">Log in</Link>
-            </div>
-          </details>
+          <NavMenu>
+            {items.map((link) => (
+              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined}>
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/login">Log in</Link>
+          </NavMenu>
         </div>
       </div>
     </header>
@@ -125,7 +129,7 @@ export function Hero() {
             </span>
           </h1>
           <p className={s.heroLead}>
-            Skillie shows you which skills your dream role needs, which ones you&apos;re missing, and how to
+            Skill Otter shows you which skills your dream role needs, which ones you&apos;re missing, and how to
             turn what you learn into proof a recruiter can actually check.
           </p>
           <form action="/signup" className={s.search}>
@@ -191,7 +195,7 @@ export function Problem() {
           </h2>
           <p className={s.lead}>
             Tutorials teach you things. Nobody tells you which things your target job actually needs, or
-            how to show you can do them. That gap is what Skillie is for.
+            how to show you can do them. That gap is what Skill Otter is for.
           </p>
         </div>
         <ul className={s.pains}>
@@ -232,7 +236,7 @@ export function Answers() {
             </h2>
           </div>
           <p className={s.lead}>
-            Not another course catalogue or job board. Skillie walks you from “I want this job” to “I can
+            Not another course catalogue or job board. Skill Otter walks you from “I want this job” to “I can
             prove I&apos;m ready for it”.
           </p>
         </div>
@@ -268,7 +272,7 @@ export function Evidence() {
             Receipts <mark className={s.markPink}>&gt; vibes.</mark>
           </h2>
           <p className={s.lead}>
-            Every skill on Skillie carries a label that says how you proved it. Flip the card to see the
+            Every skill on Skill Otter carries a label that says how you proved it. Flip the card to see the
             difference.
           </p>
           <ul className={s.legend}>
@@ -316,7 +320,7 @@ export function Roadmap() {
             A roadmap that fits your week <mark className={s.markSky}>(and your exams).</mark>
           </h2>
           <p className={s.lead}>
-            Tell Skillie how much time you&apos;ve got. It puts the skills in the right order, picks the
+            Tell Skill Otter how much time you&apos;ve got. It puts the skills in the right order, picks the
             resources, and replans when you fall behind or race ahead. Drag the slider.
           </p>
           <ul className={s.resources}>
@@ -342,10 +346,10 @@ export function Roadmap() {
 /* Tools */
 
 const soonTools = [
-  { name: "Portfolio", body: "Your projects with links, write-ups and reviews.", icon: Link01Icon, color: "sky" },
-  { name: "Skill Passport", body: "One shareable link with every skill and its evidence.", icon: Shield01Icon, color: "lime" },
-  { name: "Mock interviews", body: "Technical, HR and behavioural rounds with feedback.", icon: Mic01Icon, color: "orange" },
-  { name: "Application tracker", body: "Every job you applied to, every follow-up.", icon: Briefcase01Icon, color: "pink" },
+  { name: "Portfolio", href: "/features/portfolio", body: "Your projects with links, write-ups and reviews.", icon: Link01Icon, color: "sky" },
+  { name: "Skill Passport", href: "/features/skill-passport", body: "One shareable link with every skill and its evidence.", icon: Shield01Icon, color: "lime" },
+  { name: "Mock interviews", href: "/features/mock-interviews", body: "Technical, HR and behavioural rounds with feedback.", icon: Mic01Icon, color: "orange" },
+  { name: "Application tracker", href: "/features/application-tracker", body: "Every job you applied to, every follow-up.", icon: Briefcase01Icon, color: "pink" },
 ] as const
 
 /** `note` (optional) is shown under the intro; the home page uses it to carry its sample story. */
@@ -360,12 +364,12 @@ export function Tools({ note }: { note?: ReactNode } = {}) {
               Resume Studio is live. <mark className={s.markYellow}>Go build one.</mark>
             </h2>
             <p className={s.lead}>
-              Clean templates, a live preview and a PDF ready to send. Suggestions improve your words. They
-              never invent experience.
+              Clean templates, a live preview as you type, and a PDF ready to send. Writing suggestions
+              are coming soon.
             </p>
             {note}
             <ul className={s.ticks}>
-              {["Start from your profile, a blank page or an old resume", "Tailor a copy for every role", "Download an A4 PDF"].map((item) => (
+              {["Start from your profile or a blank page", "Tailor a copy for every role", "Download an A4 PDF"].map((item) => (
                 <li key={item}>
                   <Icon icon={Tick02Icon} size={16} />
                   {item}
@@ -394,7 +398,7 @@ export function Tools({ note }: { note?: ReactNode } = {}) {
             </div>
             <div className={s.resumeItem}>
               <b>College fest website</b>
-              <small>Next.js · built for 3,000+ attendees</small>
+              <small>HTML, CSS · built for 3,000+ attendees</small>
             </div>
             <p className={s.resumeLabel}>Skills</p>
             <div className={s.resumeChips}>
@@ -406,8 +410,9 @@ export function Tools({ note }: { note?: ReactNode } = {}) {
             <div className={s.suggest}>
               <Icon icon={SparklesIcon} size={16} />
               <span>
-                <s>Worked on website</s> → Built the fest site in Next.js for 3,000+ attendees
+                <s>Worked on website</s> → Built the fest site in HTML and CSS for 3,000+ attendees
               </span>
+              <Soon />
             </div>
           </div>
         </div>
@@ -419,7 +424,11 @@ export function Tools({ note }: { note?: ReactNode } = {}) {
                 <Icon icon={tool.icon} size={20} />
               </span>
               <div>
-                <h3>{tool.name}</h3>
+                <h3>
+                  <Link href={tool.href} className={s.titleLink}>
+                    {tool.name}
+                  </Link>
+                </h3>
                 <p>{tool.body}</p>
               </div>
               <Soon />
@@ -498,7 +507,7 @@ export function Game({
           <div className={cn(s.tile, s.tileCoins, s.reveal)}>
             <div className={s.tileHead}>
               <Icon icon={Coins01Icon} size={22} />
-              <span>Skillie Coins</span>
+              <span>Skill Otter Coins</span>
             </div>
             <p className={s.level}>240</p>
             <small>Earned for real work. Spend on extra tests, practice packs and themes.</small>
@@ -569,7 +578,7 @@ export function Who({ note, flag }: { note?: ReactNode; flag?: { who: string; la
               Is this <mark className={s.markSky}>you?</mark>
             </h2>
           </div>
-          <p className={s.lead}>Skillie starts from what you already know. Nobody begins at zero.</p>
+          <p className={s.lead}>Skill Otter starts from what you already know. Nobody begins at zero.</p>
           {note}
         </div>
         <ul className={s.people}>
@@ -595,8 +604,54 @@ export function Who({ note, flag }: { note?: ReactNode; flag?: { who: string; la
 const freeItems = ["Account, profile and Resume Studio", "Career explorer and goals", "Skill gap and roadmaps", "Foundational tests", "XP, streaks and earned coins"]
 const premiumItems = ["Everything in Free", "Bigger test and mock-test library", "Deeper analytics", "More mock interviews", "Advanced resume tools and job matching"]
 
-/** `note` (optional) goes under the intro. */
-export function Pricing({ note }: { note?: ReactNode } = {}) {
+/** The two plan cards. */
+export function Plans() {
+  return (
+    <div className={s.plans}>
+      <article className={cn(s.plan, s.reveal)}>
+        <h3>Free</h3>
+        <p className={s.price}>
+          ₹0<small>/forever</small>
+        </p>
+        <ul className={s.ticks}>
+          {freeItems.map((item) => (
+            <li key={item}>
+              <Icon icon={Tick02Icon} size={16} />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <Link href="/signup" className={s.btnGhost}>
+          Start free
+        </Link>
+      </article>
+      <article className={cn(s.plan, s.planHot, s.reveal)}>
+        <div className={s.planTop}>
+          <h3>Premium</h3>
+          <Soon>Coming soon</Soon>
+        </div>
+        <p className={s.price}>
+          {PREMIUM_PRICE}
+          <small>/month</small>
+        </p>
+        <ul className={s.ticks}>
+          {premiumItems.map((item) => (
+            <li key={item}>
+              <Icon icon={Tick02Icon} size={16} />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <Link href="/signup" className={s.btnDark}>
+          Start free, upgrade later
+        </Link>
+      </article>
+    </div>
+  )
+}
+
+/** `note` (optional) goes under the intro, `children` under the plans. */
+export function Pricing({ note, children }: { note?: ReactNode; children?: ReactNode } = {}) {
   return (
     <section id="pricing" className={s.section}>
       <div className={s.wrap}>
@@ -610,46 +665,8 @@ export function Pricing({ note }: { note?: ReactNode } = {}) {
           <p className={s.lead}>Premium adds depth, not shortcuts. Paying never buys XP, rank or a better score.</p>
           {note}
         </div>
-        <div className={s.plans}>
-          <article className={cn(s.plan, s.reveal)}>
-            <h3>Free</h3>
-            <p className={s.price}>
-              ₹0<small>/forever</small>
-            </p>
-            <ul className={s.ticks}>
-              {freeItems.map((item) => (
-                <li key={item}>
-                  <Icon icon={Tick02Icon} size={16} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link href="/signup" className={s.btnGhost}>
-              Start free
-            </Link>
-          </article>
-          <article className={cn(s.plan, s.planHot, s.reveal)}>
-            <div className={s.planTop}>
-              <h3>Premium</h3>
-              <Soon>Coming soon</Soon>
-            </div>
-            <p className={s.price}>
-              {PREMIUM_PRICE}
-              <small>/month</small>
-            </p>
-            <ul className={s.ticks}>
-              {premiumItems.map((item) => (
-                <li key={item}>
-                  <Icon icon={Tick02Icon} size={16} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link href="/signup" className={s.btnDark}>
-              Start free, upgrade later
-            </Link>
-          </article>
-        </div>
+        <Plans />
+        {children}
       </div>
     </section>
   )
@@ -659,11 +676,11 @@ export function Pricing({ note }: { note?: ReactNode } = {}) {
 
 const faqs = [
   { q: "Is it actually free?", a: "Yes. Core learning stays free: your profile, Resume Studio, roadmaps, resources and foundational tests. Premium adds extras like more tests, deeper analytics and more mock interviews." },
-  { q: "Will Skillie get me a job?", a: "No one honest can promise that, and we won't. Skillie helps you learn the right things and prove them, which makes you a much stronger candidate." },
+  { q: "Will Skill Otter get me a job?", a: "No one honest can promise that, and we won't. Skill Otter helps you learn the right things and prove them, which makes you a much stronger candidate." },
   { q: "What's live right now?", a: "Accounts, your profile and Resume Studio. Roadmaps, tests, practice, the Skill Passport and the game layer are being built. Sign up and you'll get them as they land." },
   { q: "Do you make the courses?", a: "Mostly no. We curate the best courses, docs and practice sites out there, and label each one free or paid, with its level and length." },
   { q: "How do you measure if I'm ready?", a: "From evidence: tests, projects, interview practice, your resume and portfolio. You always see what counts and what's missing." },
-  { q: "Can I buy XP, coins or rank?", a: "Nope. Rewards only come from real progress, and Skillie Coins can't be cashed out." },
+  { q: "Can I buy XP, coins or rank?", a: "Nope. Rewards only come from real progress, and Skill Otter Coins can't be cashed out." },
 ]
 
 export function Faq() {
@@ -710,7 +727,7 @@ export function Cta({ note }: { note?: ReactNode } = {}) {
             <mark className={s.markLime}>Your next step.</mark>
           </h2>
           <div className={s.ctaSide}>
-            <p>Pick a role and see your gap in a few minutes. Free.</p>
+            <p>Start with your profile and a resume today. Your skill gap and roadmap unlock as they ship. Free.</p>
             {note}
             <Link href="/signup" className={s.btnBig}>
               Choose your target role <Icon icon={ArrowRight01Icon} size={20} />
@@ -741,7 +758,7 @@ export function Footer({ howHref = "#answers" }: { howHref?: string }) {
       <div className={s.wrap}>
         <div className={s.footerGrid}>
           <div>
-            <p className={s.footerBig}>skillie</p>
+            <p className={s.footerBig}>skill otter</p>
             <p className={s.footerLine}>Career prep that turns learning into proof.</p>
           </div>
           {footerCols.map((col) => (
@@ -764,7 +781,7 @@ export function Footer({ howHref = "#answers" }: { howHref?: string }) {
           ))}
         </div>
         <div className={s.footerBottom}>
-          <span>© 2026 Skillie</span>
+          <span>© 2026 Skill Otter</span>
           <span>Learn. Practice. Compete. Improve. Repeat.</span>
         </div>
       </div>

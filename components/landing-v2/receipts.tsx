@@ -28,7 +28,7 @@ const defaultReceipts: ReceiptRow[] = [
 ]
 
 /**
- * Toggle between a typical resume skills list and the same person's evidence on Skillie.
+ * Toggle between a typical resume skills list and the same person's evidence on Skill Otter.
  * Pass `title`, `claims` and `receipts` to show a named person's passport (as the home page does).
  */
 export function Receipts({
@@ -61,7 +61,7 @@ export function Receipts({
           className={cn(view === "receipts" && s.switchOn)}
           onClick={() => setView("receipts")}
         >
-          On Skillie
+          On Skill Otter
         </button>
       </div>
 

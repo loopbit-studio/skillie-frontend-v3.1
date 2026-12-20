@@ -15,7 +15,7 @@ const badgeClass: Record<Badge, string> = {
   brand: s.badgeBrand,
 }
 
-/** V6 · Switch: the same four skills as a resume shows them, then as Skillie shows them. */
+/** V6 · Switch: the same four skills as a resume shows them, then as Skill Otter shows them. */
 export function EvidenceToggle() {
   const [evidence, setEvidence] = useState(true)
 
@@ -57,7 +57,7 @@ export function EvidenceToggle() {
 
       <p className={s.toggleNote} aria-live="polite">
         {evidence
-          ? "On Skillie, each skill shows what backs it, and what doesn't yet."
+          ? "On Skill Otter, each skill shows what backs it, and what doesn't yet."
           : "On a resume, every skill looks equally true."}
       </p>
     </div>

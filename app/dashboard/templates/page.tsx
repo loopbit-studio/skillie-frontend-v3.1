@@ -4,7 +4,7 @@ import { DashboardHeader } from "@/components/dashboard-header"
 import { TemplateGallery } from "@/components/resume/template-gallery"
 
 export const metadata: Metadata = {
-  title: "Templates · Skillie",
+  title: "Templates · Skill Otter",
 }
 
 export default function Page() {

@@ -36,7 +36,7 @@ function Heading() {
 function Lead({ className }: { className?: string }) {
   return (
     <p className={cn(s.lead, className)}>
-      Skillie doesn&apos;t hand you a list of topics. It puts them in order, fits them to your
+      Skill Otter doesn&apos;t hand you a list of topics. It puts them in order, fits them to your
       week, points you to good resources and ends every stage with proof.
     </p>
   )
@@ -207,7 +207,7 @@ export function RoadmapPlanner({ id }: Props) {
   )
 }
 
-/* V2 · Versus: a flat checklist next to a Skillie roadmap, so the title reads at a glance */
+/* V2 · Versus: a flat checklist next to a Skill Otter roadmap, so the title reads at a glance */
 
 const checklist = ["Learn JavaScript", "Learn React", "Build a portfolio", "Apply for jobs"]
 const missing = ["No order", "No time estimates", "No idea where to learn", "No proof at the end"]
@@ -240,7 +240,7 @@ export function RoadmapVersus({ id }: Props) {
           </span>
 
           <div className={s.roadmapSide}>
-            <p className={s.versusLabel}>A Skillie roadmap</p>
+            <p className={s.versusLabel}>A Skill Otter roadmap</p>
             <BenefitList className={s.benefitsPlain} />
           </div>
         </div>
@@ -461,7 +461,7 @@ export const roadmapVersions = [
     id: "versus",
     name: "Versus",
     description:
-      "A flat grey checklist (and what it lacks) next to a Skillie roadmap with its five benefits. Makes the title literal.",
+      "A flat grey checklist (and what it lacks) next to a Skill Otter roadmap with its five benefits. Makes the title literal.",
     Component: RoadmapVersus,
   },
   {

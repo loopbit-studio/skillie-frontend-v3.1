@@ -2,6 +2,7 @@
 // After a change that the current page shows, call `router.refresh()` so its
 // server components fetch the new data.
 
+import { NOT_A_RESUME, parseResumeFile } from "@/lib/resume/import"
 import type { ProfileContent } from "@/lib/resume/profile"
 import type { ResumeDocument } from "@/lib/resume/types"
 
@@ -24,11 +25,9 @@ export async function createResume(
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   let data: unknown
   if (input.from === "import") {
-    try {
-      data = JSON.parse(String(input.importText ?? ""))
-    } catch {
-      return { ok: false, error: "That file isn't valid JSON. Choose a resume .json file." }
-    }
+    const file = parseResumeFile(input.importText ?? "")
+    if (!file) return { ok: false, error: NOT_A_RESUME }
+    data = file.data
   }
   const result = await api<{ id: string }>("/resumes", {
     method: "POST",
@@ -64,6 +63,7 @@ export async function saveResume(id: string, document: ResumeDocument, version: 
   if (result.ok) return { ok: true, ...result.data }
   if (result.status === 409) return { ok: false, reason: "conflict" }
   if (result.status === 404) return { ok: false, reason: "not_found" }
+  if (result.status === 401) return { ok: false, reason: "signed_out" }
   return { ok: false, reason: result.status === 422 ? "invalid" : "error", error: result.message }
 }
 
@@ -75,5 +75,6 @@ export async function saveResume(id: string, document: ResumeDocument, version: 
 export async function saveProfile(profile: ProfileContent, version: number): Promise<SaveActionResult> {
   const result = await api<{ updatedAt: string }>("/profile", { method: "PUT", body: { profile } })
   if (result.ok) return { ok: true, version: version + 1, updatedAt: result.data.updatedAt }
+  if (result.status === 401) return { ok: false, reason: "signed_out" }
   return { ok: false, reason: result.status === 422 ? "invalid" : "error", error: result.message }
 }

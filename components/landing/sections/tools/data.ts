@@ -33,7 +33,7 @@ export const tools: {
     name: "Portfolio",
     live: false,
     body: "Show your projects with links, write-ups and reviews.",
-    features: ["Projects with repo and live links", "A short write-up for each", "Reviews from Skillie projects"],
+    features: ["Projects with repo and live links", "A short write-up for each", "Reviews from Skill Otter projects"],
     icon: Link01Icon,
     tone: "sky",
   },

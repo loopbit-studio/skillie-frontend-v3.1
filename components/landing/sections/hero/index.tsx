@@ -35,7 +35,7 @@ function Icon({ icon, size = 20 }: { icon: IconSvgElement; size?: number }) {
 function Announce() {
   return (
     <p className={s.announce}>
-      <b>New</b> Career roadmaps are coming to Skillie
+      <b>New</b> Career roadmaps are coming to Skill Otter
     </p>
   )
 }
@@ -52,7 +52,7 @@ function Title({ className }: { className?: string }) {
 function Lead() {
   return (
     <p className={s.lead}>
-      Pick the job you want. Skillie shows the skills you&apos;re missing, gives you a roadmap
+      Pick the job you want. Skill Otter shows the skills you&apos;re missing, gives you a roadmap
       with the right resources in the right order, and helps you turn what you learn into evidence
       employers can see.
     </p>
@@ -217,7 +217,7 @@ export function HeroCentered() {
           <TryRoles />
         </div>
 
-        <ol className={s.journey} aria-label="Everything Skillie covers">
+        <ol className={s.journey} aria-label="Everything Skill Otter covers">
           {productLinks.map((item, index) => (
             <li key={item.label}>
               <Link href={item.href} className={s.journeyStep} style={tone(item.tone)}>

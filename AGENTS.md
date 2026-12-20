@@ -8,13 +8,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## What Skillie is
+## What Skill Otter is
 
-Skillie is a career-preparation and job-readiness platform, not only a resume
+Skill Otter is a career-preparation and job-readiness platform, not only a resume
 builder. It helps a user pick a target job, see which skills they're missing,
 follow a roadmap that tells them what to learn, where and in what order, prove
 the skills through practice, projects and tests, and then present them in a
-resume, portfolio and Skill Passport. A game layer (XP, Skillie Coins, quests,
+resume, portfolio and Skill Passport. A game layer (XP, Skill Otter Coins, quests,
 clans, seasons) rewards real progress and must never let users pay to win.
 
 A one-file overview of the whole project (product, code, status, open issues)
@@ -29,10 +29,19 @@ The planned landing page, section by section with its copy, is in
 [`../docs/landing-page-layout.md`](../docs/landing-page-layout.md). Follow it when
 rebuilding the sectioned landing page in `app/landing-1/page.tsx`.
 
+Logo: use `Logo` and `LogoMark` from `components/logo.tsx`; don't redraw or recolour the otter.
+Only the logo comes from the brand identity in `../docs/brand/`. The user tried its colours, fonts,
+soft cards and wording and chose to keep the site's own look, so don't apply those.
+
 The home page (`/`, `app/page.tsx`) is now the bold design in `components/landing-1/`
 (styles on top of `components/landing-v2/`), with one sample student's story running
 through it. The sectioned landing page that used to be `/` swapped places with it and is
 kept as a reference at `/landing-1` (`app/landing-1/page.tsx`, kept out of search).
+
+The pages behind the menu are `/about`, `/how-it-works`, `/features`, `/whats-live`,
+`/pricing` and `/contact`. Their shared parts are in `components/site/`. Features that aren't
+built yet each have a "coming soon" page at `/features/<slug>`, written as data in
+`components/site/features.ts`. When one ships, follow the note at the top of that file.
 
 Landing-page sections are being split into components with several versions
 each, in `components/landing/sections/<section>/`. Each folder's `index.tsx`
@@ -50,6 +59,10 @@ Built so far: accounts, sign-in, profile and the resume builder (blueprint
 Phase 1, "Resume Builder" and part of "Authentication and profile"). Career
 explorer, skills, roadmaps, resources, tests, gamification and the rest are
 not built yet.
+
+Privacy: business details, the version of the legal texts and the `privacyApiReady`
+switch are in `lib/legal.ts`. The backend work that switch waits for is in
+[`../docs/dpdp-backend-changes.md`](../docs/dpdp-backend-changes.md).
 
 <!-- BEGIN:nextjs-agent-feedback -->
 

@@ -12,7 +12,6 @@ import {
 
 import { Logo, LogoMark } from "@/components/logo"
 import { NavMain, type NavItem } from "@/components/nav-main"
-import { SidebarSearch } from "@/components/sidebar-search"
 import {
   Sidebar,
   SidebarContent,
@@ -31,7 +30,7 @@ const menuItems: NavItem[] = [
 
 const accountItems: NavItem[] = [
   { title: "Profile", url: "/dashboard/profile", icon: UserIcon },
-  { title: "Settings", url: "#", icon: Settings02Icon },
+  { title: "Settings", url: "/dashboard/settings", icon: Settings02Icon },
 ]
 
 // `user` is a server-rendered slot so the session read stays on the server.
@@ -49,7 +48,6 @@ export function AppSidebar({
           <Logo className="group-data-[collapsible=icon]:hidden" />
           <LogoMark className="hidden group-data-[collapsible=icon]:block" />
         </Link>
-        <SidebarSearch />
       </SidebarHeader>
 
       <SidebarContent className="gap-2">

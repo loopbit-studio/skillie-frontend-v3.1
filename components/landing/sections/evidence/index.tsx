@@ -51,7 +51,7 @@ function Heading() {
 function Lead({ className }: { className?: string }) {
   return (
     <p className={cn(s.lead, className)}>
-      Skillie tells apart what you say you know from what you&apos;ve shown. Your readiness view
+      Skill Otter tells apart what you say you know from what you&apos;ve shown. Your readiness view
       lists the evidence you have and what&apos;s missing, never a guess at your chance of being
       hired.
     </p>
@@ -273,7 +273,7 @@ export function EvidenceClaims({ id }: Props) {
                       {item.proof ??
                         (item.level === "self"
                           ? "Your word for now. A test or project would back it."
-                          : "Nothing shows it yet. Skillie flags it before an employer does.")}
+                          : "Nothing shows it yet. Skill Otter flags it before an employer does.")}
                     </small>
                   </div>
                 </li>
@@ -396,7 +396,7 @@ export function EvidenceMap({ id }: Props) {
   )
 }
 
-/* V6 · Switch: the same skills as a resume shows them, then as Skillie shows them */
+/* V6 · Switch: the same skills as a resume shows them, then as Skill Otter shows them */
 
 export function EvidenceSwitch({ id }: Props) {
   return (
@@ -583,7 +583,7 @@ export function EvidenceMatrix({ id }: Props) {
   )
 }
 
-/* V10 · Statement: one big editorial promise, with what Skillie shows instead */
+/* V10 · Statement: one big editorial promise, with what Skill Otter shows instead */
 
 export function EvidenceStatement({ id }: Props) {
   const assessed = levelOf("assessed")
@@ -605,7 +605,7 @@ export function EvidenceStatement({ id }: Props) {
           </blockquote>
           <div className={s.insteadWrap}>
             <p className={s.insteadHead}>
-              What Skillie shows instead
+              What Skill Otter shows instead
               <span className={s.sampleTag}>Sample</span>
             </p>
             <ol className={s.instead}>
@@ -682,7 +682,7 @@ export const evidenceVersions = [
     id: "switch",
     name: "Switch",
     description:
-      "Interactive. The same four skills as a resume shows them (all equal) and as Skillie shows them (with badges and proof). Flip between the two.",
+      "Interactive. The same four skills as a resume shows them (all equal) and as Skill Otter shows them (with badges and proof). Flip between the two.",
     Component: EvidenceSwitch,
   },
   {
@@ -710,7 +710,7 @@ export const evidenceVersions = [
     id: "statement",
     name: "Statement",
     description:
-      "Editorial. One big serif promise (“We'll never guess your chance of being hired”) with three small cards for what Skillie shows instead.",
+      "Editorial. One big serif promise (“We'll never guess your chance of being hired”) with three small cards for what Skill Otter shows instead.",
     Component: EvidenceStatement,
   },
 ] as const

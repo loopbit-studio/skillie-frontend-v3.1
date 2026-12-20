@@ -24,7 +24,7 @@ export function AuthPage({ children }: { children: ReactNode }) {
         </main>
 
         <p className="text-center text-xs text-muted-foreground lg:text-left">
-          © 2026 Skillie. All rights reserved.
+          © 2026 Skill Otter. All rights reserved.
         </p>
       </div>
 

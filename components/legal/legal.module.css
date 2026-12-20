@@ -1,0 +1,255 @@
+/* /privacy and /terms, in the home page's colours and fonts but calm: long text first. */
+
+.main {
+  padding-block: 56px 112px;
+}
+
+.main a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.draft {
+  margin-bottom: 40px;
+  padding: 14px 18px;
+  border: var(--line);
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.draft code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.92em;
+}
+
+.gap {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.header h1 {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.updated {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.intro {
+  max-width: 68ch;
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.summary {
+  margin-top: 40px;
+  padding: 28px 32px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.summary h2,
+.body h2 {
+  font-family: var(--font-loud), system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.summary ul {
+  display: grid;
+  gap: 8px;
+  max-width: 78ch;
+  margin-top: 16px;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.summary p {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 72px;
+  margin-top: 64px;
+}
+
+.contents {
+  position: sticky;
+  top: 106px;
+  align-self: start;
+  max-height: calc(100dvh - 130px);
+  overflow-y: auto;
+  font-size: 15px;
+}
+
+.contents b {
+  color: var(--ink);
+}
+
+.contents ol {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+}
+
+.contents a {
+  display: block;
+  padding: 5px 0;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.body {
+  display: grid;
+  gap: 52px;
+  max-width: 70ch;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* These sections have no big padding above the heading, unlike the home page's. */
+.body section[id] {
+  scroll-margin-top: 16px;
+}
+
+.body h2 span {
+  color: var(--brand);
+}
+
+.body section > :is(p, ul) {
+  margin-top: 14px;
+}
+
+.body section > h3 {
+  margin-top: 26px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.body section > h3 + ul {
+  margin-top: 6px;
+}
+
+.body ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.body li::marker,
+.summary li::marker {
+  color: var(--brand);
+}
+
+.body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.table {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.table :is(th, td) {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--ink);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.table tbody tr + tr > * {
+  border-top: 1px solid rgb(26 20 70 / 14%);
+}
+
+.table tbody th {
+  width: 34%;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.other {
+  padding-top: 24px;
+  border-top: var(--line);
+}
+
+@media (max-width: 1023px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 48px;
+  }
+
+  .contents {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .main {
+    padding-block: 36px 80px;
+  }
+
+  .summary {
+    padding: 22px 20px;
+  }
+
+  .body {
+    font-size: 16px;
+  }
+
+  .table :is(th, td) {
+    padding: 10px 12px;
+  }
+}

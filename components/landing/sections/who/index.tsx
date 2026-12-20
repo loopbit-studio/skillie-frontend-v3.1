@@ -50,7 +50,7 @@ const personas: { title: string; start: string; focus: string; icon: IconSvgElem
   },
 ]
 
-/** 10 · Who it's for: five pastel cards, each from a starting point to what Skillie focuses on. */
+/** 10 · Who it's for: five pastel cards, each from a starting point to what Skill Otter focuses on. */
 export function WhoSection({ id = "who" }: { id?: string }) {
   return (
     <section id={id} className={s.section}>
@@ -66,7 +66,7 @@ export function WhoSection({ id = "who" }: { id?: string }) {
             </h2>
           </div>
           <p className={s.lead}>
-            Skillie starts from what you already know, so nobody begins at zero and nobody skips the basics
+            Skill Otter starts from what you already know, so nobody begins at zero and nobody skips the basics
             they need.
           </p>
         </div>
@@ -87,7 +87,7 @@ export function WhoSection({ id = "who" }: { id?: string }) {
                   <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
                 </span>
                 <div>
-                  <dt>Skillie focuses on</dt>
+                  <dt>Skill Otter focuses on</dt>
                   <dd>{persona.focus}</dd>
                 </div>
               </dl>

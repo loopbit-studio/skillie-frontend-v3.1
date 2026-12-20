@@ -16,7 +16,7 @@ const SAMPLE = sample()
 const STARTS: { value: NewResumeInput["from"]; title: string; description: string }[] = [
   { value: "profile", title: "From my profile", description: "Everything on your profile page is filled in for you." },
   { value: "blank", title: "Blank", description: "Start with empty sections." },
-  { value: "import", title: "Import a file", description: "A .json resume exported from Skillie, or a JSON Resume file." },
+  { value: "import", title: "Import a file", description: "A .json resume exported from Skill Otter, or a JSON Resume file." },
 ]
 
 const cardClass =

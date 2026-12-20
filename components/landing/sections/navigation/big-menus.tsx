@@ -358,7 +358,7 @@ export function IndexMenu() {
             ))}
           </ol>
           <div className={m.indexFoot}>
-            <span>© 2026 Skillie · Your skills. Your story. Your next step.</span>
+            <span>© 2026 Skill Otter · Your skills. Your story. Your next step.</span>
             <StartButtons />
           </div>
         </div>

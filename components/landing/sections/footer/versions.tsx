@@ -23,7 +23,7 @@ type Props = { id?: string }
 function Brand({ className }: { className?: string }) {
   return (
     <div className={cn(s.brand, className)}>
-      <Link href="/" aria-label="Skillie home" className={s.logoLink}>
+      <Link href="/" aria-label="Skill Otter home" className={s.logoLink}>
         <Logo className={s.logo} />
       </Link>
       <p>{BLURB}</p>
@@ -204,7 +204,7 @@ export function FooterPanels({ id }: Props) {
   )
 }
 
-/* V6 · Wordmark: the columns, then "Skillie" set so large it's cut off by the bottom edge */
+/* V6 · Wordmark: the columns, then "Skill Otter" set so large it's cut off by the bottom edge */
 
 export function FooterWordmark({ id }: Props) {
   return (
@@ -219,13 +219,13 @@ export function FooterWordmark({ id }: Props) {
         <Bottom />
       </div>
       <p className={s.word} aria-hidden="true">
-        Skillie
+        Skill Otter
       </p>
     </footer>
   )
 }
 
-/* V7 · Path: the six questions Skillie answers, as one line, with what's live today */
+/* V7 · Path: the six questions Skill Otter answers, as one line, with what's live today */
 
 export function FooterPath({ id }: Props) {
   return (
@@ -268,10 +268,10 @@ export function FooterNote({ id }: Props) {
         <div className={s.noteGrid}>
           <div className={s.note}>
             <p className={s.noteText}>
-              Thanks for reading this far. We&rsquo;re building Skillie one step at a time.{" "}
+              Thanks for reading this far. We&rsquo;re building Skill Otter one step at a time.{" "}
               <mark>Resume Studio is live</mark> today; roadmaps, practice and the rest are on the way.
             </p>
-            <p className={s.noteSign}>The Skillie team</p>
+            <p className={s.noteSign}>The Skill Otter team</p>
           </div>
           <div className={s.noteCols}>
             {columns.map((column) => (
@@ -280,7 +280,7 @@ export function FooterNote({ id }: Props) {
           </div>
         </div>
         <Bottom>
-          <Link href="/" aria-label="Skillie home" className={s.logoLink}>
+          <Link href="/" aria-label="Skill Otter home" className={s.logoLink}>
             <Logo className={s.logoSmall} />
           </Link>
         </Bottom>
@@ -292,7 +292,7 @@ export function FooterNote({ id }: Props) {
 /* V9 · Quest: the end of the page as a finished quest, with the next real steps */
 
 const quest = [
-  { label: "Find out what Skillie is", done: true },
+  { label: "Find out what Skill Otter is", done: true },
   { label: "Create your free account", href: "/signup" },
   { label: "Pick a target role", soon: true },
 ]
@@ -351,7 +351,7 @@ export function FooterLight({ id }: Props) {
         <div className={s.lightCard}>
           <div className={s.grid}>
             <div className={s.brand}>
-              <Link href="/" aria-label="Skillie home" className={s.logoLink}>
+              <Link href="/" aria-label="Skill Otter home" className={s.logoLink}>
                 <Logo className={s.logoColor} />
               </Link>
               <p>{BLURB}</p>
@@ -367,7 +367,7 @@ export function FooterLight({ id }: Props) {
   )
 }
 
-/* V11 · Note and wordmark: the sign-off note beside the columns, then "Skillie" cut off by the bottom edge */
+/* V11 · Note and wordmark: the sign-off note beside the columns, then "Skill Otter" cut off by the bottom edge */
 
 export function FooterNoteWordmark({ id }: Props) {
   return (
@@ -376,10 +376,10 @@ export function FooterNoteWordmark({ id }: Props) {
         <div className={s.noteGrid}>
           <div className={s.note}>
             <p className={s.noteText}>
-              Thanks for reading this far. We&rsquo;re building Skillie one step at a time.{" "}
+              Thanks for reading this far. We&rsquo;re building Skill Otter one step at a time.{" "}
               <mark>Resume Studio is live</mark> today; roadmaps, practice and the rest are on the way.
             </p>
-            <p className={s.noteSign}>The Skillie team</p>
+            <p className={s.noteSign}>The Skill Otter team</p>
           </div>
           <div className={s.noteCols}>
             {columns.map((column) => (
@@ -390,7 +390,7 @@ export function FooterNoteWordmark({ id }: Props) {
         <Bottom />
       </div>
       <p className={s.word} aria-hidden="true">
-        Skillie
+        Skill Otter
       </p>
     </footer>
   )
@@ -433,7 +433,7 @@ export const footerVersions = [
   {
     id: "wordmark",
     name: "Wordmark",
-    description: "The columns, then “Skillie” set so large the bottom edge cuts it off.",
+    description: "The columns, then “Skill Otter” set so large the bottom edge cuts it off.",
     Component: FooterWordmark,
   },
   {
@@ -467,7 +467,7 @@ export const footerVersions = [
     id: "note-wordmark",
     name: "Note and wordmark",
     description:
-      "Sign-off note and Wordmark together: the team's note on a paper card beside the columns, then “Skillie” set huge and cut off by the bottom edge.",
+      "Sign-off note and Wordmark together: the team's note on a paper card beside the columns, then “Skill Otter” set huge and cut off by the bottom edge.",
     Component: FooterNoteWordmark,
   },
 ] as const

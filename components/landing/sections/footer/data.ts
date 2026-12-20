@@ -34,4 +34,4 @@ export const columns: { title: string; icon: IconSvgElement; links: FooterLink[]
 
 export const BLURB = "Career preparation that turns learning into proof."
 export const TAGLINE = "Your skills. Your story. Your next step."
-export const COPYRIGHT = "© 2026 Skillie."
+export const COPYRIGHT = "© 2026 Skill Otter."

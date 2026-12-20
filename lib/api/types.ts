@@ -44,6 +44,6 @@ export type UserProfile = {
 /** What the editor's autosave gets back from one save. */
 export type SaveActionResult =
   | { ok: true; version: number; updatedAt: string }
-  | { ok: false; reason: "conflict" | "not_found" | "invalid" | "error"; error?: string }
+  | { ok: false; reason: "conflict" | "not_found" | "signed_out" | "invalid" | "error"; error?: string }
 
 export type ActionResult = { ok: true } | { ok: false; error: string }

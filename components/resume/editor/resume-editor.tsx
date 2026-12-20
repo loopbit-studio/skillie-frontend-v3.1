@@ -13,8 +13,8 @@ import {
 
 import { saveResume } from "@/lib/api/resumes"
 import { cn } from "@/lib/utils"
-import { normalize } from "@/lib/resume/document"
 import { fileSlug } from "@/lib/resume/format"
+import { NOT_A_RESUME, parseResumeFile } from "@/lib/resume/import"
 import type { ResumeDocument } from "@/lib/resume/types"
 import {
   Breadcrumb,
@@ -75,17 +75,15 @@ export function ResumeEditor({
 
   async function importFile(file: File | undefined) {
     if (!file) return
-    try {
-      const imported = normalize(JSON.parse(await file.text()))
-      if (!window.confirm("Replace this resume's content with the imported file?")) return
-      dispatch({ type: "replace", document: imported })
-    } catch {
-      window.alert("That file could not be read. Please choose a resume .json file.")
-    }
+    const imported = parseResumeFile(await file.text().catch(() => ""))
+    if (!imported) return window.alert(NOT_A_RESUME)
+    if (!window.confirm("Replace this resume's content with the imported file?")) return
+    dispatch({ type: "replace", document: imported.document })
   }
 
   return (
     <div className="flex h-svh min-h-0 flex-col">
+      <h1 className="sr-only">Edit {title}</h1>
       <header className="flex h-16 shrink-0 items-center gap-2 px-4 md:px-6">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-auto" />
