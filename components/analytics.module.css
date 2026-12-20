@@ -1,0 +1,84 @@
+/* The analytics question. It sits outside .page, so it brings the few colours it needs
+   (from .indigo in landing-1/l1.module.css). */
+
+.card {
+  --ink: #1a1446;
+
+  position: fixed;
+  z-index: 60;
+  bottom: 24px;
+  left: 24px;
+  width: min(400px, calc(100vw - 48px));
+  padding: 20px 22px 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 var(--ink);
+  color: #2f2a5c;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card a {
+  color: #5c50e4;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.actions button {
+  min-height: 44px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #c9c2ff;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: #bcd3ff;
+}
+
+.card:focus-visible,
+.card a:focus-visible,
+.actions button:focus-visible {
+  outline: 3px solid #5c50e4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100vw - 29px); /* 12px each side, plus the shadow */
+    padding: 16px 16px 18px;
+    font-size: 14px;
+  }
+}
+
+@media print {
+  .card {
+    display: none;
+  }
+}

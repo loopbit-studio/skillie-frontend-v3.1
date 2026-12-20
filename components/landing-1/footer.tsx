@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUp01Icon } from "@hugeicons/core-free-icons"
 
 import { legal, showLegalLinks } from "@/lib/legal"
+import { CookieSettings } from "@/components/analytics"
 import { Logo } from "@/components/logo"
 import type { NavLink } from "@/components/landing-v2/page"
 import s from "@/components/landing-v2/v2.module.css"
@@ -103,7 +104,10 @@ export function Footer() {
         </p>
 
         <div className={x.footerBottom}>
-          <span>© 2026 Skill Otter</span>
+          <span className={x.footerNote}>
+            © 2026 Skill Otter
+            <CookieSettings className={x.footerCookies} />
+          </span>
           <a href="#" className={x.toTop}>
             Back to top <HugeiconsIcon icon={ArrowUp01Icon} size={16} strokeWidth={2} aria-hidden="true" />
           </a>

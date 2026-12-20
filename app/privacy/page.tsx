@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { boardUrl, legalReady, privacyApiReady } from "@/lib/legal"
+import { CookieSettings } from "@/components/analytics"
 import { Detail, LegalPage, type LegalSection } from "@/components/legal/legal-page"
 import l from "@/components/legal/legal.module.css"
 
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 
 // Keep this true to the code. It describes the backend's `users`, `resumes` and
 // `email_tokens` collections, the sign-up notice, Settings, Google sign-in, Resend email, and the cookies set by the
-// backend and components/ui/sidebar.tsx. Update it BEFORE shipping anything that changes
-// those (analytics, AI features, payments, public resumes, tests, …).
+// backend, components/ui/sidebar.tsx and Google Analytics (components/analytics.tsx). Update it BEFORE shipping anything that changes
+// those (AI features, payments, public resumes, tests, …).
 const sections: LegalSection[] = [
   {
     id: "who-we-are",
@@ -70,6 +71,9 @@ const sections: LegalSection[] = [
             Technical logs. Our servers and hosting providers may record your IP address, browser type, the pages
             requested and errors.
           </li>
+          <li>
+            If you accept it, your visits to our public pages, through Google Analytics. See <a href="#who-we-share-with">Who we share it with</a>.
+          </li>
         </ul>
         <p>
           If you type a job on our home page, we pass it to the sign-up page in the page address so we can show it back
@@ -88,6 +92,7 @@ const sections: LegalSection[] = [
           <li>create your account, confirm your email and keep you logged in;</li>
           <li>save your profile and build, show and export your resumes;</li>
           <li>keep Skill Otter secure, stop abuse and fix problems;</li>
+          <li>see which public pages people visit, if you accept Google Analytics, so we can improve them;</li>
           <li>answer you when you contact us, and tell you about important changes to Skill Otter or your account;</li>
           <li>meet our legal duties.</li>
         </ul>
@@ -106,7 +111,11 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>We don&apos;t sell or rent your personal data.</li>
-        <li>We don&apos;t show ads, and we don&apos;t use advertising or analytics trackers.</li>
+        <li>We don&apos;t show ads or use advertising trackers.</li>
+        <li>
+          We don&apos;t run analytics where you log in, sign up, reset your password or use your dashboard, so your
+          profile and resumes are never part of it.
+        </li>
         <li>
           We don&apos;t share your profile or resumes with employers or recruiters. Your resumes are private to your
           account, and you decide who gets the files you export.
@@ -145,6 +154,14 @@ const sections: LegalSection[] = [
               </tr>
               <tr>
                 <th scope="row">Google</th>
+                <td>
+                  <strong>Google Analytics</strong>, only if you accept it. It counts visits to our public pages, so we can
+                  see what people read. It gets the pages you open, what you click, how you found us, your device and browser, and your rough
+                  location.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Google sign-in</th>
                 <td>
                   Only if you choose Google to sign in. Google knows you signed in to Skill Otter, and your profile picture
                   loads from Google. Google&apos;s own privacy policy covers what it does with that.
@@ -223,7 +240,10 @@ const sections: LegalSection[] = [
     title: "Cookies",
     body: (
       <>
-        <p>We only use cookies that help Skill Otter work. None of them are for advertising or tracking.</p>
+        <p>
+          Most of our cookies make Skill Otter work. Two are for Google Analytics, and they are only set if you accept
+          them. None are for advertising.
+        </p>
         <div className={l.table}>
           <table>
             <thead>
@@ -249,10 +269,22 @@ const sections: LegalSection[] = [
                 <td>Remembers whether your dashboard sidebar is open.</td>
                 <td>7 days</td>
               </tr>
+              <tr>
+                <th scope="row">_ga, _ga_PBFE5RR231</th>
+                <td>Let Google Analytics tell one visitor from another on our public pages.</td>
+                <td>Up to 2 years</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <p>You can block or delete cookies in your browser, but you can&apos;t stay logged in without them.</p>
+        <p>
+          You can change your answer about Google Analytics at any time: <CookieSettings className={l.linkButton} />. If
+          you say no after saying yes, we stop counting and delete its cookies. Your answer is saved in your browser, and
+          Skill Otter works the same either way.
+        </p>
+        <p>
+          You can also block or delete cookies in your browser, but you can&apos;t stay logged in without the first one.
+        </p>
       </>
     ),
   },
@@ -358,7 +390,7 @@ export default function PrivacyPage() {
       }
       summary={[
         "We collect your name, your email and what you put in your profile and resumes.",
-        "We use it to run Skill Otter. We don't sell it, show ads or track you around the web.",
+        "We use it to run Skill Otter. We don't sell it or show ads. Google Analytics counts visits to our public pages only if you accept it.",
         "Your resumes are private. We don't send them to employers.",
         "You can download your data, take back your consent or have your account deleted at any time, from Settings.",
       ]}

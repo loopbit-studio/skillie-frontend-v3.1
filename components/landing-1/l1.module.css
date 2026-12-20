@@ -450,6 +450,25 @@
   font-size: 14px;
 }
 
+.footerNote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
+.footerCookies {
+  min-height: 40px;
+  color: rgb(255 255 255 / 80%);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.footerCookies:hover {
+  color: var(--lime);
+}
+
 .toTop {
   display: inline-flex;
   align-items: center;

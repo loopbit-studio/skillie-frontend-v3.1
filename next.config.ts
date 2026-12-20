@@ -8,16 +8,17 @@ const backendUrl = process.env.BACKEND_URL ?? "http://localhost:4000";
 const isDev = process.env.NODE_ENV === "development";
 
 // What a page may load. Everything comes from this site, except pictures:
-// Google profile photos and resume photos given as an https address. Next.js
+// Google profile photos and resume photos given as an https address, and Google
+// Analytics (components/analytics.tsx). Next.js
 // needs its inline scripts and styles ('unsafe-inline'), and its development
 // server also needs eval and web sockets.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

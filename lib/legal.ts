@@ -34,7 +34,7 @@ export const legal: LegalDetails = {
  * Date of the current Privacy Policy, Terms and sign-up data notice. Change it whenever
  * any of the three changes. Sign-up sends it to the backend as the version agreed to.
  */
-export const legalVersion = "2026-12-20"
+export const legalVersion = "2026-12-21"
 
 /** The same date, as shown on the pages. */
 export const legalUpdated = new Date(legalVersion).toLocaleDateString("en-GB", {
