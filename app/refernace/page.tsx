@@ -26,7 +26,7 @@ export default function SectionsPage() {
   return (
     <div className={p.page}>
       <div className={p.top}>
-        <p className={p.crumbs}>Skillie · internal</p>
+        <p className={p.crumbs}>Skill Otter · internal</p>
         <h1 className={p.title}>Section versions</h1>
         <p className={p.lead}>
           Each landing-page section as its own component, with several versions to compare. Pick

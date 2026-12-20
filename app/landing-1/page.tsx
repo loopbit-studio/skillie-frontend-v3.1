@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { previewOnly } from "@/lib/previews"
 import { cn } from "@/lib/utils"
 import { display } from "@/components/landing/fonts"
 import s from "@/components/landing/home.module.css"
@@ -15,9 +16,9 @@ import { RoadmapSection } from "@/components/landing/sections/roadmap"
 import { ToolsSection } from "@/components/landing/sections/tools"
 
 export const metadata: Metadata = {
-  title: "Skillie — Learn the right skills. Prove you're ready.",
+  title: "Skill Otter — Learn the right skills. Prove you're ready.",
   description:
-    "Pick the job you want. Skillie shows the skills you're missing, gives you a roadmap with the right resources in the right order, and helps you turn what you learn into evidence employers can see.",
+    "Pick the job you want. Skill Otter shows the skills you're missing, gives you a roadmap with the right resources in the right order, and helps you turn what you learn into evidence employers can see.",
   // Kept as a reference after the swap with `/`; keep it out of search results.
   robots: { index: false, follow: false },
 }
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
  * docs/landing-page-layout.md is added as each one gets its versions.
  */
 export default function ReferenceLanding() {
+  previewOnly()
   return (
     <div className={cn(s.root, display.variable)}>
       <Navigation version="index" />

@@ -14,7 +14,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
-  title: "Dashboard · Skillie",
+  title: "Dashboard · Skill Otter",
 }
 
 export default function Page() {

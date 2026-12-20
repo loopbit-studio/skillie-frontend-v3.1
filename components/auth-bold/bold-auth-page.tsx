@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
-import { LogoWordmark } from "@/components/logo-wordmark"
+import { Logo } from "@/components/logo"
 import { loud } from "@/components/landing-v2/fonts"
 import { EvidenceBadge } from "@/components/landing-v2/icons"
 import type { Evidence } from "@/components/landing-v2/data"
@@ -27,18 +27,18 @@ export function BoldAuthPage({ children }: { children: ReactNode }) {
   return (
     <div className={cn(s.page, x.indigo, loud.variable, a.page)}>
       <div className={a.side}>
-        <Link href="/" className={a.logo} aria-label="Skillie home">
-          <LogoWordmark />
+        <Link href="/" className={a.logo} aria-label="Skill Otter home">
+          <Logo />
         </Link>
 
         <main className={a.main}>
           <div className={cn(a.card, a.form)}>{children}</div>
         </main>
 
-        <p className={a.copy}>© 2026 Skillie</p>
+        <p className={a.copy}>© 2026 Skill Otter</p>
       </div>
 
-      <aside className={a.panel} aria-label="About Skillie">
+      <aside className={a.panel} aria-label="About Skill Otter">
         <p className={a.kicker}>Learn. Practice. Prove.</p>
         <h2 className={a.title}>
           Your skills.

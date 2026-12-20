@@ -5,7 +5,7 @@ import { AuthPage } from "@/components/auth-page"
 import { CheckEmail } from "@/components/check-email"
 
 export const metadata: Metadata = {
-  title: "Check your inbox · Skillie",
+  title: "Check your inbox · Skill Otter",
 }
 
 export default function Page({ searchParams }: PageProps<"/signup/check-email">) {

@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils"
 import type { ResumeDocument } from "@/lib/resume/types"
 
+import { FitTextBox } from "./fit-text-box"
 import { ResumeSheet } from "./resume-sheet"
 
 /**
- * The first page of a resume, scaled down. Static (no text fitting, not
- * interactive), so it renders on the server, e.g. for dashboard cards.
+ * The first page of a resume, scaled down. Not interactive, so it renders on
+ * the server, e.g. for dashboard cards; only the text fitting runs in the browser.
  */
 export function ResumeThumbnail({
   doc,
@@ -27,7 +28,9 @@ export function ResumeThumbnail({
     >
       <div className="absolute top-0 left-0 origin-top-left" style={{ transform: `scale(${scale})` }}>
         {/* No links: thumbnails are placed inside links and buttons. */}
-        <ResumeSheet doc={doc} template={template} links={false} />
+        <FitTextBox>
+          <ResumeSheet doc={doc} template={template} links={false} />
+        </FitTextBox>
       </div>
     </div>
   )

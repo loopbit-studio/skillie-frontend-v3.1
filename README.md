@@ -1,6 +1,6 @@
-# Skillie frontend
+# Skill Otter frontend
 
-The Skillie website and resume builder: landing page, sign-up and login,
+The Skill Otter website and resume builder: landing page, sign-up and login,
 dashboard, profile, the resume editor with live preview, templates and PDF
 download. Next.js, React, Tailwind. All data comes from the backend in
 `../backend`.

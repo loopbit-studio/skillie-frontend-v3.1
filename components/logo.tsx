@@ -2,28 +2,23 @@ import Image from "next/image"
 
 import { cn } from "@/lib/utils"
 
-/** The Skillie logo, mark and wordmark (public/logo.svg). Size it by height. */
-export function Logo({ className }: { className?: string }) {
+/** The Skill Otter logo, otter and name. Size it by height. `onDark` is for dark backgrounds. */
+export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
   return (
     <Image
-      src="/logo.svg"
-      alt="Skillie"
-      width={123}
+      src={onDark ? "/logo-on-dark.svg" : "/logo.svg"}
+      alt="Skill Otter"
+      width={100}
       height={41}
-      className={cn("h-10 w-auto", className)}
+      loading="eager"
+      className={cn("h-11 w-auto", className)}
     />
   )
 }
 
-/** The mark alone (public/logo-mark.svg), for tight spaces like the collapsed sidebar. */
+/** The otter without whiskers, for small sizes such as the collapsed sidebar. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <Image
-      src="/logo-mark.svg"
-      alt="Skillie"
-      width={40}
-      height={41}
-      className={cn("h-10 w-auto", className)}
-    />
+    <Image src="/logo-mark.svg" alt="Skill Otter" width={38} height={41} className={cn("h-10 w-auto", className)} />
   )
 }

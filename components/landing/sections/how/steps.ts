@@ -48,7 +48,7 @@ export const steps: {
     short: "See the gap",
     body: "Add what you already know and take an optional diagnostic to see what's missing.",
     detail:
-      "Skillie compares your skills with the role and sorts the rest into what you have, what you're learning and what's missing.",
+      "Skill Otter compares your skills with the role and sorts the rest into what you have, what you're learning and what's missing.",
     chips: ["Skill gap", "Diagnostic"],
     leaves: "A list of the skills you're missing",
     before: "No idea what you're missing",

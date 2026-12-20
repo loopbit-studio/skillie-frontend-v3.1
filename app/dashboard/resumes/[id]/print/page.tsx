@@ -5,7 +5,7 @@ import { getResume } from "@/lib/api/server"
 import { PrintResume } from "@/components/resume/print-resume"
 
 export const metadata: Metadata = {
-  title: "Download PDF · Skillie",
+  title: "Download PDF · Skill Otter",
 }
 
 // Opened from the dashboard's "Download": shows the resume and opens the

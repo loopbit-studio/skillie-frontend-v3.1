@@ -5,9 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  Crown02Icon,
   Logout03Icon,
-  PlusSignIcon,
   Settings02Icon,
   UnfoldMoreIcon,
   UserIcon,
@@ -141,11 +139,10 @@ export function NavUser({ user }: { user: User }) {
                   <HugeiconsIcon icon={UserIcon} strokeWidth={1.5} />
                   Profile
                 </DropdownMenuItem>
-                <DropdownMenuItem className={menuItemClass}>
-                  <HugeiconsIcon icon={Crown02Icon} strokeWidth={1.5} />
-                  Upgrade to Pro
-                </DropdownMenuItem>
-                <DropdownMenuItem className={menuItemClass}>
+                <DropdownMenuItem
+                  className={menuItemClass}
+                  render={<Link href="/dashboard/settings" />}
+                >
                   <HugeiconsIcon icon={Settings02Icon} strokeWidth={1.5} />
                   Settings
                 </DropdownMenuItem>
@@ -154,10 +151,6 @@ export function NavUser({ user }: { user: User }) {
               <DropdownMenuSeparator className="mx-2 my-1.5 bg-border" />
 
               <DropdownMenuGroup>
-                <DropdownMenuItem className={menuItemClass}>
-                  <HugeiconsIcon icon={PlusSignIcon} strokeWidth={1.5} />
-                  Add account
-                </DropdownMenuItem>
                 <DropdownMenuItem
                   className={menuItemClass}
                   disabled={isLoggingOut}

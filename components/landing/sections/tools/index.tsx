@@ -44,7 +44,7 @@ function Heading({ className }: { className?: string }) {
 function Lead({ className }: { className?: string }) {
   return (
     <p className={cn(s.lead, className)}>
-      Everything you show is built from what you&apos;ve actually done in Skillie: your projects,
+      Everything you show is built from what you&apos;ve actually done in Skill Otter: your projects,
       practice and tested skills. Suggestions improve your words. They never invent experience.
     </p>
   )
@@ -229,7 +229,7 @@ export function ToolsBento({ id }: Props) {
   )
 }
 
-/* V5 · Flow: what you've done in Skillie on the left, flowing into the four tools on the right */
+/* V5 · Flow: what you've done in Skill Otter on the left, flowing into the four tools on the right */
 
 const sources = [
   { name: "Your profile", note: "Experience, education and skills, entered once", live: true, icon: UserIcon },
@@ -244,7 +244,7 @@ export function ToolsFlow({ id }: Props) {
         <Head />
         <div className={s.flow}>
           <div className={s.flowSource}>
-            <p className={s.flowLabel}>What you&apos;ve done in Skillie</p>
+            <p className={s.flowLabel}>What you&apos;ve done in Skill Otter</p>
             <ul>
               {sources.map((source) => (
                 <li key={source.name}>
@@ -691,7 +691,7 @@ export const toolsVersions = [
     id: "flow",
     name: "Flow",
     description:
-      "What you've done in Skillie (profile, projects, tested skills) on the left, flowing into the four tools on the right. Each source and tool shows its status.",
+      "What you've done in Skill Otter (profile, projects, tested skills) on the left, flowing into the four tools on the right. Each source and tool shows its status.",
     Component: ToolsFlow,
   },
   {

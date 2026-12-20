@@ -6,7 +6,7 @@ import { ProfileEditor } from "@/components/resume/profile-editor"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
-  title: "Profile · Skillie",
+  title: "Profile · Skill Otter",
 }
 
 export default function Page() {

@@ -95,7 +95,7 @@ export function RewardsLadder({ id }: Props) {
               </li>
             ))}
           </ol>
-          <p className={s.ladderNote}>Ranks show progress in Skillie. They aren&apos;t a job title.</p>
+          <p className={s.ladderNote}>Ranks show progress in Skill Otter. They aren&apos;t a job title.</p>
         </div>
         <ul className={s.ladderList}>
           {rewards.map((reward) => (
@@ -223,7 +223,7 @@ export function RewardsArcade({ id }: Props) {
 
 const cycle = [
   { step: "Learn", note: "Lessons and roadmap tasks", reward: "XP and levels", icon: Book02Icon },
-  { step: "Practice", note: "Exercises and projects", reward: "Skillie Coins", icon: SourceCodeIcon },
+  { step: "Practice", note: "Exercises and projects", reward: "Skill Otter Coins", icon: SourceCodeIcon },
   { step: "Compete", note: "Skill Battles with your clan", reward: "Clans and Skill Battles", icon: UserGroupIcon },
   { step: "Improve", note: "Retake a test when you're ready", reward: "A higher level, earned", icon: ArrowUp01Icon },
   { step: "Repeat", note: "Daily and weekly goals", reward: "Quests and streaks", icon: RepeatIcon },
@@ -768,7 +768,7 @@ export function RewardsTrade({ id }: Props) {
         <div className={s.shop}>
           <div className={s.weekTop}>
             <p className={s.miniLabelDark}>
-              <HugeiconsIcon icon={ShoppingBag01Icon} size={12} strokeWidth={2} /> Skillie Trade · spend coins you earned
+              <HugeiconsIcon icon={ShoppingBag01Icon} size={12} strokeWidth={2} /> Skill Otter Trade · spend coins you earned
             </p>
             <Sample />
           </div>

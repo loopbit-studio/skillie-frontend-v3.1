@@ -28,9 +28,9 @@
   color: var(--brand);
 }
 
-.logo svg {
+.logo img {
   width: auto;
-  height: 38px;
+  height: 48px;
 }
 
 .logo:focus-visible {
@@ -79,9 +79,13 @@
   line-height: 1;
   letter-spacing: -0.035em;
   color: var(--ink);
+  isolation: isolate;
 }
 
+/* Behind the other line, so it doesn't cut off the "y" in "Create your" */
 .form h1 mark {
+  position: relative;
+  z-index: -1;
   padding: 0 0.12em;
   border-radius: 0.12em;
   background: var(--lime);

@@ -4,17 +4,17 @@ import { Add01Icon } from "@hugeicons/core-free-icons"
 
 import s from "./faq.module.css"
 
-/** Open decision (docs/landing-page-layout.md): the roles Skillie launches with. */
+/** Open decision (docs/landing-page-layout.md): the roles Skill Otter launches with. */
 export const LAUNCH_ROLES = "[YOUR LAUNCH ROLES]"
 
 const faqs = [
   {
-    q: "Is Skillie free?",
+    q: "Is Skill Otter free?",
     a: "Yes. Career discovery, roadmaps, foundational tests and the resume builder are free. Premium adds more tests, deeper analytics and more AI sessions. Today, accounts, your profile and Resume Studio are live; the rest is on the way.",
   },
   {
-    q: "Does Skillie guarantee me a job?",
-    a: "No, and no one honestly can. Skillie helps you prepare and prove your skills, which makes you a stronger candidate. You'll never see a “chance of being hired” score.",
+    q: "Does Skill Otter guarantee me a job?",
+    a: "No, and no one honestly can. Skill Otter helps you prepare and prove your skills, which makes you a stronger candidate. You'll never see a “chance of being hired” score.",
   },
   {
     q: "Do you host the courses?",
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "Can I buy XP, coins or a better rank?",
-    a: "No. Rewards come only from real progress, and Skillie Coins can't be cashed out. Premium adds depth, never shortcuts.",
+    a: "No. Rewards come only from real progress, and Skill Otter Coins can't be cashed out. Premium adds depth, never shortcuts.",
   },
 ]
 

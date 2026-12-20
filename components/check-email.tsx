@@ -81,7 +81,7 @@ export function ConfirmEmail({ token }: { token: string }) {
       <Badge icon={CheckmarkCircle02Icon} />
       <div className="flex flex-col gap-2">
         <h1 className="font-heading text-3xl font-semibold text-foreground">Confirm your email</h1>
-        <p className="text-sm text-muted-foreground">One click and your Skillie account is ready.</p>
+        <p className="text-sm text-muted-foreground">One click and your Skill Otter account is ready.</p>
       </div>
       {state.error || !token ? (
         <>

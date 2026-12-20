@@ -244,7 +244,7 @@ export function HowSticky({ id }: Props) {
   )
 }
 
-/* V7 · Chat: the five steps as a sample conversation between a learner and Skillie */
+/* V7 · Chat: the five steps as a sample conversation between a learner and Skill Otter */
 
 export function HowChat({ id }: Props) {
   return (
@@ -262,7 +262,7 @@ export function HowChat({ id }: Props) {
               <i />
               <i />
             </span>
-            <span>Skillie</span>
+            <span>Skill Otter</span>
             <span className={s.sampleTag}>Sample conversation</span>
           </div>
           <ol className={s.chatLog}>
@@ -466,7 +466,7 @@ export const howVersions = [
     id: "chat",
     name: "Chat",
     description:
-      "The five steps as a sample conversation: the learner asks, Skillie answers with the step, its detail and whether it's live.",
+      "The five steps as a sample conversation: the learner asks, Skill Otter answers with the step, its detail and whether it's live.",
     Component: HowChat,
   },
   {

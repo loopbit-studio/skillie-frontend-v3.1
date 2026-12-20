@@ -9,7 +9,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
-  title: "New resume · Skillie",
+  title: "New resume · Skill Otter",
 }
 
 export default function Page() {

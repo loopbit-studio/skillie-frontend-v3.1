@@ -7,6 +7,8 @@ import { Mail01Icon } from "@hugeicons/core-free-icons"
 
 import { cn } from "@/lib/utils"
 import { loginAction, resendVerificationAction } from "@/lib/api/auth"
+import { passwordResetReady } from "@/lib/features"
+import { showLegalLinks } from "@/lib/legal"
 import { useApiAction } from "@/hooks/use-api-action"
 import { AuthAlert, AuthLink, IconField, PasswordField, SocialSignIn } from "@/components/auth-fields"
 import { Button } from "@/components/ui/button"
@@ -17,8 +19,16 @@ const authErrors: Record<string, string> = {
   google: "We couldn't sign you in with Google. Please try again.",
 }
 
-function AuthErrorMessage() {
-  const error = useSearchParams().get("error")
+function AuthMessage() {
+  const params = useSearchParams()
+  // Where Settings sends people after deleting their account.
+  if (params.get("account") === "deleted") {
+    return <AuthAlert tone="info">Your account has been deleted. Thank you for trying Skill Otter.</AuthAlert>
+  }
+  if (params.get("password") === "changed") {
+    return <AuthAlert tone="info">Your password has been changed. Log in with the new one.</AuthAlert>
+  }
+  const error = params.get("error")
   const message = error ? authErrors[error] : undefined
   return message ? <AuthAlert>{message}</AuthAlert> : null
 }
@@ -51,7 +61,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
       </div>
 
       <React.Suspense fallback={null}>
-        <AuthErrorMessage />
+        <AuthMessage />
       </React.Suspense>
 
       {state.error && <AuthAlert>{state.error}</AuthAlert>}
@@ -73,12 +83,14 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
 
           <div className="flex flex-col gap-2">
             <PasswordField autoComplete="current-password" placeholder="Enter your password" required />
-            <Link
-              href="#"
-              className="self-end rounded-sm text-xs font-medium text-foreground underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              Forgot password?
-            </Link>
+            {passwordResetReady && (
+              <Link
+                href="/forgot-password"
+                className="self-end rounded-sm text-xs font-medium text-foreground underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              >
+                Forgot password?
+              </Link>
+            )}
           </div>
 
           <Button type="submit" className="mt-2 w-full" disabled={pending}>
@@ -90,6 +102,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
           <p className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account? <AuthLink href="/signup">Sign up</AuthLink>
           </p>
+          {showLegalLinks && (
+            <p className="-mt-3 text-center text-xs text-muted-foreground">
+              First time here? Please sign up first, even with Google, so you can see how we use your data.
+            </p>
+          )}
         </FieldGroup>
       </form>
     </div>

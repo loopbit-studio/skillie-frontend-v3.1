@@ -216,7 +216,7 @@ function Tracker() {
 
 /** The four evidence labels (blueprint §10). Each pairs a colour with an icon and a word. */
 export const evidenceKinds = {
-  assessed: { label: "Assessed", note: "Passed a Skillie test", icon: CheckmarkBadge01Icon },
+  assessed: { label: "Assessed", note: "Passed a Skill Otter test", icon: CheckmarkBadge01Icon },
   project: { label: "Shown in a project", note: "Used in a reviewed project", icon: Folder01Icon },
   self: { label: "Self-declared", note: "You said so; not proven yet", icon: UserIcon },
   missing: { label: "Missing evidence", note: "Your target role needs it", icon: AlertCircleIcon },

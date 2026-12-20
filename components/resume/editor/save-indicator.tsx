@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 
 import type { SaveStatus } from "./use-resume-editor"
 
@@ -10,7 +10,17 @@ export function SaveIndicator({ status, onRetry }: { status: SaveStatus; onRetry
   if (status.state === "error") {
     return (
       <span role="alert" className="flex min-w-0 items-center gap-2 text-sm text-destructive">
-        <span className="truncate">{status.message}</span>
+        <span className={cn(!status.signedOut && "truncate")}>{status.message}</span>
+        {status.signedOut && (
+          <a
+            href="/login"
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "ghost", size: "xs" })}
+          >
+            Log in
+          </a>
+        )}
         <Button variant="ghost" size="xs" onClick={onRetry}>
           Retry
         </Button>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 
 import type { SaveActionResult } from "@/lib/api/types"
 import { blankItem } from "@/lib/resume/document"
@@ -39,7 +40,8 @@ export type SaveStatus =
   | { state: "saving" }
   /** Changed elsewhere (another tab, a rename); autosave stops until the page is reloaded. */
   | { state: "conflict" }
-  | { state: "error"; message: string }
+  /** `signedOut`: the session ended, so logging in again has to come before a retry. */
+  | { state: "error"; message: string; signedOut?: boolean }
 
 /** Sends one save. `version` is the version the document is based on. */
 export type SaveFunction = (doc: ResumeDocument, version: number) => Promise<SaveActionResult>
@@ -63,9 +65,8 @@ export function useResumeEditor({
 }) {
   const [doc, dispatch] = useReducer(reducer, initialDocument)
   const [savedDoc, setSavedDoc] = useState(initialDocument)
-  const [problem, setProblem] = useState<
-    { state: "conflict" } | { state: "error"; message: string } | null
-  >(null)
+  const [problem, setProblem] = useState<Extract<SaveStatus, { state: "conflict" | "error" }> | null>(null)
+  const router = useRouter()
 
   const saveRef = useRef(save)
   const version = useRef(initialVersion)
@@ -98,6 +99,12 @@ export function useResumeEditor({
         } else if (result.reason === "not_found") {
           stopped.current = true
           setProblem({ state: "error", message: "This resume was deleted, so changes can't be saved." })
+        } else if (result.reason === "signed_out") {
+          setProblem({
+            state: "error",
+            message: "You've been logged out. Log in again in a new tab, then retry.",
+            signedOut: true,
+          })
         } else {
           setProblem({ state: "error", message: result.error ?? "Couldn't save your changes." })
         }
@@ -130,7 +137,9 @@ export function useResumeEditor({
   }, [doc, savedDoc, blocked, flush])
 
   // Leaving with unsaved edits: warn on tab close, and send them when the
-  // editor unmounts (navigating elsewhere in the app).
+  // editor unmounts (navigating elsewhere in the app). They go through the same
+  // queue as every save: sent on their own while another save is running, they
+  // would carry an old version and be refused.
   const dirty = doc !== savedDoc
   useEffect(() => {
     if (!dirty) return
@@ -141,11 +150,17 @@ export function useResumeEditor({
 
   useEffect(
     () => () => {
-      if (latest.current !== lastSaved.current && !stopped.current) {
-        void saveRef.current(latest.current, version.current)
-      }
+      if (latest.current === lastSaved.current || stopped.current) return
+      void flush(latest.current).then(() => {
+        if (latest.current === lastSaved.current) {
+          // The next page may have loaded before the save finished.
+          router.refresh()
+        } else {
+          window.alert("Your last changes couldn't be saved. Open the page again and check them.")
+        }
+      })
     },
-    []
+    [flush, router]
   )
 
   const status: SaveStatus = problem ?? (dirty ? { state: "saving" } : { state: "saved" })

@@ -5,7 +5,7 @@ import { AuthPage } from "@/components/auth-page"
 import { ConfirmEmail } from "@/components/check-email"
 
 export const metadata: Metadata = {
-  title: "Confirm your email · Skillie",
+  title: "Confirm your email · Skill Otter",
   // The URL carries a one-time token.
   referrer: "no-referrer",
   robots: { index: false },

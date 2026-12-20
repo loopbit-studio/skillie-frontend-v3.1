@@ -26,7 +26,7 @@ export const rewards: {
   },
   {
     kind: "coins",
-    name: "Skillie Coins",
+    name: "Skill Otter Coins",
     body: "Earn coins for real work and spend them on extra tests, practice packs and themes.",
     earn: ["Pass tests and finish projects", "Complete weekly quests", "Spend on extras, never on scores"],
     guard: "Core learning stays free. Coins never buy XP, rank or a better score.",

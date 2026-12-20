@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 
 import s from "@/components/landing-v2/v2.module.css"
 
@@ -14,8 +14,11 @@ import s from "@/components/landing-v2/v2.module.css"
  * reduced motion).
  */
 export function Motion() {
+  const ref = useRef<HTMLSpanElement>(null)
+
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(`.${s.unified}`)
+    // Start from this component: Next.js can keep the page you came from hidden in the document.
+    const root = ref.current?.closest<HTMLElement>(`.${s.unified}`)
     if (!root) return
 
     const targets = Array.from(
@@ -53,7 +56,7 @@ export function Motion() {
     }
   }, [])
 
-  return null
+  return <span ref={ref} hidden />
 }
 
 /**

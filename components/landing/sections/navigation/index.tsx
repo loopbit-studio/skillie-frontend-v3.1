@@ -20,7 +20,7 @@ import s from "./navigation.module.css"
 
 function HomeLogo() {
   return (
-    <Link href="/" className={s.logo} aria-label="Skillie home">
+    <Link href="/" className={s.logo} aria-label="Skill Otter home">
       <Logo />
     </Link>
   )
@@ -107,7 +107,7 @@ export function NavMega() {
       <div className={s.announce}>
         <p className={cn(s.container, s.announceInner)}>
           <b>New</b>
-          Career roadmaps are coming to Skillie.
+          Career roadmaps are coming to Skill Otter.
           <Link href="/signup">
             Get early access
             <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} aria-hidden="true" />

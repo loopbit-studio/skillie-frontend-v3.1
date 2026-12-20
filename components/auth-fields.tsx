@@ -8,7 +8,7 @@ import { LockPasswordIcon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-fr
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel, FieldSeparator } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { GoogleLogo, LinkedInLogo } from "@/components/social-logos"
+import { GoogleLogo } from "@/components/social-logos"
 
 const iconClass =
   "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
@@ -101,32 +101,29 @@ export function PasswordField({
   )
 }
 
-// `href` is a full-page navigation into an OAuth route handler, not a client route.
-const socialProviders = [
-  { name: "Google", logo: GoogleLogo, href: "/api/auth/google" },
-  { name: "LinkedIn", logo: LinkedInLogo, href: undefined },
-]
-
-/** "or" separator plus the social sign-in buttons. Google both signs in and signs up. */
-export function SocialSignIn() {
+/**
+ * "or" separator plus Google, which both signs in and signs up, so sign-up passes
+ * `onGoogleClick` to check the consent boxes first.
+ */
+export function SocialSignIn({
+  onGoogleClick,
+}: {
+  onGoogleClick?: (event: React.MouseEvent<HTMLElement>) => void
+}) {
   return (
     <>
       <FieldSeparator>or</FieldSeparator>
-      <div className="grid grid-cols-2 gap-3">
-        {socialProviders.map(({ name, logo: Logo, href }) => (
-          <Button
-            key={name}
-            variant="outline"
-            aria-label={`Continue with ${name}`}
-            {...(href
-              ? { nativeButton: false, render: <a href={href} /> }
-              : { type: "button" as const })}
-          >
-            <Logo className="size-4" />
-            {name}
-          </Button>
-        ))}
-      </div>
+      {/* A full-page navigation into an OAuth route handler, not a client route. */}
+      <Button
+        variant="outline"
+        className="w-full"
+        nativeButton={false}
+        render={<a href="/api/auth/google" />}
+        onClick={onGoogleClick}
+      >
+        <GoogleLogo className="size-4" />
+        Continue with Google
+      </Button>
     </>
   )
 }

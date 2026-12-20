@@ -261,7 +261,7 @@ export function PromiseOutline() {
   )
 }
 
-/* V9 · Question → answer: what a learner asks, and what Skillie gives back */
+/* V9 · Question → answer: what a learner asks, and what Skill Otter gives back */
 
 export function PromiseQuestions() {
   return (
@@ -273,7 +273,7 @@ export function PromiseQuestions() {
         </div>
         <div className={s.qaLabels} aria-hidden="true">
           <span>You ask</span>
-          <span>Skillie answers</span>
+          <span>Skill Otter answers</span>
         </div>
         <ol className={s.qaList}>
           {answers.map((item) => (
@@ -392,7 +392,7 @@ export const promiseVersions = [
     id: "questions",
     name: "Question → answer",
     description:
-      "Each row pairs the question a learner asks (“What should I learn?”) with Skillie's answer.",
+      "Each row pairs the question a learner asks (“What should I learn?”) with Skill Otter's answer.",
     Component: PromiseQuestions,
   },
   {

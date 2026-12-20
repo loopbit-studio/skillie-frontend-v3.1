@@ -1,4 +1,4 @@
-# SKILLIE
+# SKILL OTTER
 ## Complete Product Blueprint, Product Direction & Implementation Strategy
 
 **Document type:** Product vision, strategy, requirements and implementation blueprint  
@@ -11,9 +11,9 @@
 
 # 1. Executive Summary
 
-Skillie is an end-to-end career development and job-readiness platform. It helps people move from a career ambition to demonstrable job readiness through a connected system of career discovery, skill intelligence, structured learning, practical work, assessments, interview preparation and professional presentation.
+Skill Otter is an end-to-end career development and job-readiness platform. It helps people move from a career ambition to demonstrable job readiness through a connected system of career discovery, skill intelligence, structured learning, practical work, assessments, interview preparation and professional presentation.
 
-Skillie is not simply a course directory, a learning management system, a resume builder or a job board. Its central promise is to help each user understand:
+Skill Otter is not simply a course directory, a learning management system, a resume builder or a job board. Its central promise is to help each user understand:
 
 1. **What to learn** for a target job.
 2. **Where to learn it** through relevant learning resources.
@@ -22,7 +22,7 @@ Skillie is not simply a course directory, a learning management system, a resume
 5. **How to present it** through a resume, portfolio and skill profile.
 6. **How to prepare for opportunities** through interviews and job-application tools.
 
-A platform-wide engagement layer makes the learning journey motivating and social. Users earn XP for progression, earn Skillie Coins for eligible activities, unlock additional experiences, complete quests, join learning clans, participate in Skill Battles and Knowledge Wars, and progress through seasons.
+A platform-wide engagement layer makes the learning journey motivating and social. Users earn XP for progression, earn Skill Otter Coins for eligible activities, unlock additional experiences, complete quests, join learning clans, participate in Skill Battles and Knowledge Wars, and progress through seasons.
 
 The game economy must serve the career platform. It must never become the product's primary purpose or allow users to buy better competitive outcomes.
 
@@ -34,13 +34,13 @@ The North Star should be measured by meaningful progress, not simply time spent 
 
 ## 1.2 Product Positioning
 
-**Skillie is a career preparation platform that connects career goals with the skills, learning resources, structured roadmaps and professional tools people need to prepare for their desired jobs.**
+**Skill Otter is a career preparation platform that connects career goals with the skills, learning resources, structured roadmaps and professional tools people need to prepare for their desired jobs.**
 
 ## 1.3 Core Product Promise
 
 A user should be able to select a target role, understand the gap between their current capabilities and the role's requirements, follow a personalized learning plan, demonstrate what they have learned and create credible career materials from their actual work.
 
-Skillie can improve preparation and employability; it cannot guarantee that an employer will hire a user.
+Skill Otter can improve preparation and employability; it cannot guarantee that an employer will hire a user.
 
 ---
 
@@ -65,13 +65,13 @@ Turn confusing career goals into clear learning actions and turn learning activi
 7. **Transparent intelligence.** Explain why a skill, resource, roadmap step or readiness recommendation is shown.
 8. **User ownership.** Users control their profile visibility, portfolio content and social participation.
 9. **Trust and safety by design.** Protect learner data, prevent reward abuse and moderate community spaces.
-10. **Progress should be portable.** Users should be able to present their verified accomplishments outside Skillie.
+10. **Progress should be portable.** Users should be able to present their verified accomplishments outside Skill Otter.
 
 ---
 
 # 3. Target Users & Personas
 
-Skillie should support multiple learner types without making the first experience overwhelming.
+Skill Otter should support multiple learner types without making the first experience overwhelming.
 
 ## 3.1 Primary Segments
 
@@ -103,7 +103,7 @@ Skillie should support multiple learner types without making the first experienc
 - Learning community moderators.
 - Content/resource curators.
 - Employers or training partners in a later phase.
-- Skillie administrators and content operations staff.
+- Skill Otter administrators and content operations staff.
 
 ---
 
@@ -234,7 +234,7 @@ Key output: **A continuing development journey beyond the first job.**
 4. Select a target job role or save multiple interests.
 5. Add existing skills, education, experience and projects.
 6. Complete an optional diagnostic assessment.
-7. Review Skillie's initial skill-gap analysis.
+7. Review Skill Otter's initial skill-gap analysis.
 8. Confirm learning preferences, weekly availability and target timeline.
 9. Generate or configure a learning roadmap.
 10. Land on a personalized dashboard with a clear next action.
@@ -244,22 +244,22 @@ Do not force users to complete every onboarding question before seeing value. Al
 ## 5.2 Core Learning Loop
 
 1. User opens the dashboard.
-2. Skillie shows the next recommended roadmap action.
+2. Skill Otter shows the next recommended roadmap action.
 3. User opens a resource or activity.
 4. User completes a lesson, exercise, project or assessment.
-5. Skillie records the outcome.
+5. Skill Otter records the outcome.
 6. XP and eligible coins are awarded according to published rules.
 7. The skill profile and roadmap progress update.
-8. Skillie recommends the next useful action.
+8. Skill Otter recommends the next useful action.
 9. The user can share achievements or participate with a clan.
 
 ## 5.3 Career Preparation Loop
 
 1. User selects a target job.
-2. Skillie compares their demonstrated capabilities with role requirements.
+2. Skill Otter compares their demonstrated capabilities with role requirements.
 3. User follows learning and project recommendations.
 4. User completes relevant assessments.
-5. Skillie updates the evidence-backed readiness breakdown.
+5. Skill Otter updates the evidence-backed readiness breakdown.
 6. Resume and portfolio suggestions use completed projects and verified skills.
 7. User practices interviews.
 8. User prepares an application and tracks the outcome.
@@ -308,7 +308,7 @@ The label “job-ready” must not be assigned from self-declaration alone. Defi
 - Resource review and link-health workflow.
 - User feedback and reporting.
 
-Skillie should initially curate and link to external resources rather than assume it owns or hosts every course.
+Skill Otter should initially curate and link to external resources rather than assume it owns or hosts every course.
 
 ## 6.4 Roadmap Engine
 - Templates by target role and experience level.
@@ -422,9 +422,9 @@ AI recommendations should be inspectable, editable and overridable.
 
 Gamification is an engagement layer that encourages consistent, meaningful learning. It should not distract from the core career outcome.
 
-Skillie takes inspiration from free-to-play progression systems such as Clash of Clans: users build progress over time, earn rewards, join groups, compete in events and unlock experiences. Skillie should adapt these mechanics to learning rather than copy game mechanics without purpose.
+Skill Otter takes inspiration from free-to-play progression systems such as Clash of Clans: users build progress over time, earn rewards, join groups, compete in events and unlock experiences. Skill Otter should adapt these mechanics to learning rather than copy game mechanics without purpose.
 
-**Clash of Clans motivates users to return to build their village. Skillie should motivate users to return to build their skills.**
+**Clash of Clans motivates users to return to build their village. Skill Otter should motivate users to return to build their skills.**
 
 ## 7.2 Gamification Systems
 
@@ -432,7 +432,7 @@ Skillie takes inspiration from free-to-play progression systems such as Clash of
 2. Achievements: badges, milestones and titles.
 3. Challenges: daily, weekly, seasonal and multi-step quests.
 4. Social: friends, clans, leaderboards and competitions.
-5. Economy: Skillie Coins, wallet, marketplace and unlocks.
+5. Economy: Skill Otter Coins, wallet, marketplace and unlocks.
 6. World-building: Personal Learning Kingdom and meaningful unlockable spaces.
 
 ## 7.3 XP
@@ -630,7 +630,7 @@ Each season includes:
 
 Free track:
 - XP.
-- Skillie Coins.
+- Skill Otter Coins.
 - Basic badges.
 - Learning resources.
 - Achievements.
@@ -660,15 +660,15 @@ Buildings and visual upgrades should unlock through meaningful milestones. Cosme
 
 ---
 
-# 8. Skillie Coins & Virtual Economy
+# 8. Skill Otter Coins & Virtual Economy
 
 ## 8.1 Purpose
 
-Skillie Coins are a spendable internal platform currency. They provide a way for users to earn access to selected additional experiences through meaningful activity.
+Skill Otter Coins are a spendable internal platform currency. They provide a way for users to earn access to selected additional experiences through meaningful activity.
 
 Coins are separate from XP:
 - XP measures progression.
-- Skillie Coins provide in-platform utility.
+- Skill Otter Coins provide in-platform utility.
 - Skill Points represent skill-specific development.
 - Reputation represents community contribution and reliability.
 - Badges recognize defined achievements.
@@ -703,7 +703,7 @@ These values must be balanced against coin sinks, content cost and expected acti
 
 ## 8.3 Coin Sinks: Where Coins Can Be Spent
 
-Skillie Trade can offer:
+Skill Otter Trade can offer:
 - Advanced mock tests.
 - Specialized assessment packs.
 - Optional challenge entries.
@@ -741,7 +741,7 @@ The initial recommendation is to launch with earned coins first. If coin purchas
 - Clearly disclose what coins can and cannot buy.
 - Review applicable app-store, payment, consumer-protection and virtual-currency requirements before launch.
 
-## 8.6 Skillie Trade Marketplace
+## 8.6 Skill Otter Trade Marketplace
 
 Marketplace item fields:
 - Name and description.
@@ -756,7 +756,7 @@ Marketplace item fields:
 
 Purchase flow:
 1. User opens an item.
-2. Skillie shows full details and price.
+2. Skill Otter shows full details and price.
 3. User confirms purchase.
 4. Backend validates balance and eligibility.
 5. A database transaction debits coins and creates the entitlement/order.
@@ -784,16 +784,16 @@ Run simulations before release. Coin rewards and prices should be configurable r
 
 # 9. Monetization Strategy
 
-Skillie should use a free-to-start model with optional purchases.
+Skill Otter should use a free-to-start model with optional purchases.
 
 ## 9.1 Revenue Streams
 
 | Revenue stream | Description |
 |---|---|
-| Skillie Premium | Recurring subscription |
+| Skill Otter Premium | Recurring subscription |
 | Premium Tests | Advanced assessments and mock exams |
 | Challenge Pass | Access to special competitions |
-| Skillie Coins | Optional virtual currency purchases, subject to policy review |
+| Skill Otter Coins | Optional virtual currency purchases, subject to policy review |
 | Season Pass | Seasonal premium reward track |
 | Profile Customization | Themes, avatars and frames |
 | Certifications | Paid assessment/credential services only where standards and recognition are clearly defined |
@@ -909,8 +909,8 @@ Recommended primary navigation:
 ## Rewards
 - XP & Levels
 - Achievements
-- Skillie Wallet
-- Skillie Trade
+- Skill Otter Wallet
+- Skill Otter Trade
 - Seasons
 - Personal Learning Kingdom
 
@@ -1032,7 +1032,7 @@ The dashboard must prioritize learning actions over decorative gamification.
 
 ## 13.1 Brand Feel
 
-Skillie should feel like a premium modern learning product with a motivating game layer. It should not look like a children's game or a generic corporate LMS.
+Skill Otter should feel like a premium modern learning product with a motivating game layer. It should not look like a children's game or a generic corporate LMS.
 
 Suggested design characteristics:
 - Modern, confident and approachable.
@@ -1045,7 +1045,7 @@ Suggested design characteristics:
 
 ## 13.2 Suggested Color Direction
 
-Use the existing Skillie identity as the starting point:
+Use the existing Skill Otter identity as the starting point:
 - Midnight/deep navy or near-black surfaces.
 - Violet/purple primary accent.
 - Neutral gray text and surfaces.
@@ -1430,7 +1430,7 @@ API rules:
 
 # 18. Admin & Operational Requirements
 
-Skillie requires a strong content and operations system. Career intelligence will become stale if it is not maintained.
+Skill Otter requires a strong content and operations system. Career intelligence will become stale if it is not maintained.
 
 Admin capabilities:
 - Manage career categories and roles.
@@ -1521,7 +1521,7 @@ Do not build every feature at once. The strongest launch is a coherent career-le
 - Create design system and navigation.
 - Validate onboarding and roadmap prototypes.
 
-## Phase 1 — Core Skillie MVP
+## Phase 1 — Core Skill Otter MVP
 - Authentication and profile.
 - Career Explorer with a curated initial role set.
 - Skill requirements and gap analysis.
@@ -1550,9 +1550,9 @@ Do not build every feature at once. The strongest launch is a coherent career-le
 - Achievements.
 - Daily/weekly quests.
 - Streaks.
-- Skillie Coins.
+- Skill Otter Coins.
 - Wallet and transaction history.
-- Basic Skillie Trade.
+- Basic Skill Otter Trade.
 - Basic leaderboard.
 
 Launch the economy with a limited catalog and measured reward rules.
@@ -1616,7 +1616,7 @@ These decisions require validation before detailed implementation:
 6. Which assessment types are in MVP.
 7. Whether coding execution is hosted or integrated through a third party.
 8. Initial free vs premium boundaries.
-9. Whether Skillie Coins are earned-only at launch. Recommended: yes.
+9. Whether Skill Otter Coins are earned-only at launch. Recommended: yes.
 10. Initial coin earning and spending balance.
 11. Whether clans are in the first public release. Recommended: defer until core retention is proven.
 12. Moderation and support capacity.
@@ -1672,7 +1672,7 @@ For economy features, additionally require:
 
 # 25. Final Product Direction
 
-Skillie should be built as a career development ecosystem with a game-inspired engagement layer.
+Skill Otter should be built as a career development ecosystem with a game-inspired engagement layer.
 
 Its primary system helps users:
 - Discover a career.
@@ -1688,7 +1688,7 @@ Its engagement system helps users:
 - Earn XP.
 - Develop skill trees.
 - Unlock achievements.
-- Earn and spend Skillie Coins.
+- Earn and spend Skill Otter Coins.
 - Complete quests.
 - Join clans.
 - Compete in Skill Battles and Knowledge Wars.
@@ -1697,10 +1697,10 @@ Its engagement system helps users:
 
 The two systems must remain connected. Learning creates evidence; evidence updates career readiness; meaningful activity can generate rewards; rewards unlock additional experiences; social features encourage accountability and participation.
 
-**Skillie is not a game with lessons added to it. It is a career-learning platform that uses game systems to make real progress motivating.**
+**Skill Otter is not a game with lessons added to it. It is a career-learning platform that uses game systems to make real progress motivating.**
 
 ## Product Philosophy
 
 **Learn. Practice. Compete. Improve. Repeat.**
 
-**Skillie — Your skills. Your story. Your next step.**
+**Skill Otter — Your skills. Your story. Your next step.**

@@ -6,7 +6,7 @@ import { ResumeEditor } from "@/components/resume/editor/resume-editor"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
-  title: "Edit resume · Skillie",
+  title: "Edit resume · Skill Otter",
 }
 
 export default function Page({ params }: PageProps<"/dashboard/resumes/[id]">) {

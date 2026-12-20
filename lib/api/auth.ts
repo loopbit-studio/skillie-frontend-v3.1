@@ -2,6 +2,8 @@
 // returns the next form state; `redirectTo` asks the form to navigate (see
 // hooks/use-api-action.ts).
 
+import { legalVersion } from "@/lib/legal"
+
 import { api } from "./client"
 import type { SessionUser } from "./types"
 
@@ -11,19 +13,40 @@ export async function logout() {
   await api("/auth/logout", { method: "POST" })
 }
 
+/** Withdraws consent and deletes the signed-in account. See `privacyApiReady` in lib/legal.ts. */
+export async function deleteAccount() {
+  return api("/account", { method: "DELETE" })
+}
+
+/** Which texts the person agreed to, and the language they read them in. */
+const consent = { version: legalVersion, language: "en" }
+
+/** Google sign-up, after the consent boxes are ticked. */
+export const googleSignupUrl = `/api/auth/google?${new URLSearchParams({
+  consent: consent.version,
+  language: consent.language,
+})}`
+
 export type SignupState = {
   error?: string
   field?: "name" | "email" | "password"
   /** What was typed, so the form can be shown again filled in. */
-  values?: { name: string; email: string }
+  values?: { name: string; email: string; agreed: boolean }
   redirectTo?: string
 }
 
 export async function signupAction(_previous: SignupState, form: FormData): Promise<SignupState> {
-  const values = { name: text(form, "name"), email: text(form, "email") }
+  // The boxes are required, so both are ticked whenever the form shows them.
+  const agreed = form.has("privacyConsent") && form.has("termsAccepted")
+  const values = { name: text(form, "name"), email: text(form, "email"), agreed }
   const result = await api<{ email: string; delivery: "sent" | "logged" | "failed" }>("/auth/signup", {
     method: "POST",
-    body: { ...values, password: text(form, "password") },
+    body: {
+      name: values.name,
+      email: values.email,
+      password: text(form, "password"),
+      consent: agreed ? consent : undefined,
+    },
   })
   if (!result.ok) {
     const field = result.field as SignupState["field"]
@@ -53,6 +76,42 @@ export async function loginAction(_previous: LoginState, form: FormData): Promis
     return { email, error: result.message, unverified: result.code === "unverified" || undefined }
   }
   return { email, redirectTo: "/dashboard" }
+}
+
+export type ForgotPasswordState = { email?: string; message?: string; error?: string }
+
+export async function requestPasswordResetAction(
+  _previous: ForgotPasswordState,
+  form: FormData
+): Promise<ForgotPasswordState> {
+  const email = text(form, "email")
+  const result = await api<{ message: string }>("/auth/forgot-password", { method: "POST", body: { email } })
+  return result.ok ? { email, message: result.data.message } : { email, error: result.message }
+}
+
+export type ResetPasswordState = {
+  error?: string
+  /** The error is about the password itself, not the link or the server. */
+  passwordError?: boolean
+  /** The link is unknown, used or expired. */
+  badLink?: boolean
+  redirectTo?: string
+}
+
+export async function resetPasswordAction(
+  _previous: ResetPasswordState,
+  form: FormData
+): Promise<ResetPasswordState> {
+  const result = await api("/auth/reset-password", {
+    method: "POST",
+    body: { token: text(form, "token"), password: text(form, "password") },
+  })
+  if (result.ok) return { redirectTo: "/login?password=changed" }
+  return {
+    error: result.message,
+    passwordError: result.field === "password",
+    badLink: result.code === "invalid_token",
+  }
 }
 
 export type VerifyState = { error?: string; redirectTo?: string }

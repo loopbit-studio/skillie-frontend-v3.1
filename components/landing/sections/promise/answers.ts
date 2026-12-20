@@ -30,7 +30,7 @@ export const answers: {
     title: "What to learn",
     body: "The skills your target role needs.",
     question: "What should I learn?",
-    detail: "Pick a target role. Skillie lists the skills it asks for and marks the ones you already have.",
+    detail: "Pick a target role. Skill Otter lists the skills it asks for and marks the ones you already have.",
     gets: ["The skills the role needs", "What you already have", "Your gap, most important first"],
     icon: Target02Icon,
     tone: "lilac",

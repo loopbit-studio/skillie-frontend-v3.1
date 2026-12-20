@@ -317,7 +317,7 @@
    across the wordmark; copyright and "Back to top" below it. */
 
 .footer {
-  --word-size: min(300px, 21vw);
+  --word-size: min(225px, 15.5vw);
 
   padding: 80px 0 32px;
   overflow: hidden;
@@ -345,10 +345,10 @@
   color: var(--white);
 }
 
-.footerLogo svg {
+.footerLogo img {
   display: block;
   width: auto;
-  height: 36px;
+  height: 56px;
 }
 
 .footerStatement {
@@ -481,7 +481,7 @@
 
 @media (max-width: 639px) {
   .footer {
-    --word-size: 27vw;
+    --word-size: 18.5vw;
 
     padding-top: 56px;
   }

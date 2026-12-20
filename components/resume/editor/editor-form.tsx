@@ -406,7 +406,13 @@ function downscaleImage(file: File, maxSize: number) {
       const canvas = document.createElement("canvas")
       canvas.width = Math.round(img.width * ratio)
       canvas.height = Math.round(img.height * ratio)
-      canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height)
+      const context = canvas.getContext("2d")
+      if (context) {
+        // JPEG has no transparency: without this, see-through areas turn black.
+        context.fillStyle = "#ffffff"
+        context.fillRect(0, 0, canvas.width, canvas.height)
+        context.drawImage(img, 0, 0, canvas.width, canvas.height)
+      }
       URL.revokeObjectURL(url)
       resolve(canvas.toDataURL("image/jpeg", 0.85))
     }
